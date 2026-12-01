@@ -1,4 +1,6 @@
-# 树音琴行 · 排练室预约小程序
+# Rehearsal Booking · 树音琴行排练室预约小程序
+
+树音琴行（Shuyin Music）的排练室预约小程序：学生选日期、看时段、在线预约，琴行员工在后台查看/撤销预约并锁定不可约时段。
 
 **技术栈**：微信小程序 + Cloudflare Workers + Cloudflare D1（SQLite）
 **后端费用**：完全免费（Workers 免费额度 10万次请求/天，D1 免费 5GB）
@@ -8,7 +10,7 @@
 ## 项目结构
 
 ```
-shuyin-booking/
+rehearsal-booking/
 ├── worker/                    # Cloudflare Worker 后端
 │   ├── wrangler.toml          # 部署配置
 │   ├── schema.sql             # 数据库建表脚本
