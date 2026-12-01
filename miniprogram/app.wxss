@@ -1,0 +1,68 @@
+/* app.wxss */
+page {
+  background: #F2F1EE;
+  font-family: -apple-system, 'PingFang SC', 'Helvetica Neue', sans-serif;
+  color: #1C1C28;
+  box-sizing: border-box;
+}
+
+/* ─── Color Tokens ───────────────────────────────────────────
+   --navy:    #12121A   导航栏/深色背景
+   --bg:      #F2F1EE   页面底色
+   --band:    #E84545   乐队红
+   --drum:    #6C5CE7   鼓房紫
+   --lock:    #A8B2BD   锁定灰
+   --admin:   #E84545   管理红
+   --oper:    #F59E0B   运营橙
+──────────────────────────────────────────────────────────── */
+
+.card {
+  background: #FFFFFF;
+  border-radius: 16rpx;
+  padding: 32rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.06);
+}
+
+.section-title {
+  font-size: 22rpx;
+  font-weight: 700;
+  color: #9CA3AF;
+  letter-spacing: 2rpx;
+  text-transform: uppercase;
+  margin-bottom: 20rpx;
+}
+
+.role-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5rpx 16rpx;
+  border-radius: 100rpx;
+  font-size: 20rpx;
+  font-weight: 700;
+  letter-spacing: 1rpx;
+}
+.role-badge--admin    { background: rgba(232,69,69,0.15);  color: #E84545; }
+.role-badge--operator { background: rgba(245,158,11,0.15); color: #D97706; }
+
+.btn {
+  display: flex; align-items: center; justify-content: center;
+  height: 96rpx; border-radius: 16rpx;
+  font-size: 30rpx; font-weight: 700; letter-spacing: 1rpx;
+  border: none; outline: none;
+}
+.btn::after { border: none; }
+.btn-primary  { background: #E84545; color: #FFFFFF; }
+.btn-dark     { background: #1C1C28; color: #FFFFFF; }
+.btn-ghost    { background: transparent; color: #E84545; border: 2rpx solid #E84545; }
+
+.empty-state {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 80rpx 40rpx; color: #A8B2BD;
+}
+.empty-state .icon { font-size: 80rpx; margin-bottom: 20rpx; }
+.empty-state .text { font-size: 28rpx; }
+
+.loading {
+  display: flex; align-items: center; justify-content: center;
+  padding: 60rpx; color: #A8B2BD; font-size: 26rpx;
+}

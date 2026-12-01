@@ -1,0 +1,63 @@
+/* pages/my-bookings/index.wxss */
+.page { min-height: 100vh; background: #F2F1EE; padding-bottom: 60rpx; }
+
+.header {
+  background: #12121A; padding: 28rpx 36rpx 32rpx;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.hd-title { font-size: 40rpx; font-weight: 900; color: #FFFFFF; }
+.hd-sub   { font-size: 22rpx; color: #E84545; font-weight: 700; letter-spacing: 2rpx; margin-top: 4rpx; }
+.staff-btn {
+  padding: 10rpx 24rpx; background: rgba(232,69,69,0.2);
+  border: 1rpx solid rgba(232,69,69,0.4); border-radius: 100rpx;
+  font-size: 24rpx; color: #FF8080; font-weight: 600;
+}
+
+/* ID Card */
+.id-card {
+  margin: 20rpx 24rpx 0; background: #1C1C28;
+  border-radius: 16rpx; padding: 24rpx 28rpx;
+}
+.id-label  { font-size: 20rpx; color: #6B7280; letter-spacing: 1rpx; margin-bottom: 8rpx; }
+.id-row    { display: flex; align-items: center; justify-content: space-between; }
+.id-value  { font-size: 36rpx; font-weight: 900; color: #FFFFFF; letter-spacing: 4rpx; font-variant-numeric: tabular-nums; }
+.id-copy   { font-size: 22rpx; color: #E84545; font-weight: 600; }
+.id-tip    { font-size: 20rpx; color: #4B5563; margin-top: 10rpx; line-height: 1.5; }
+
+/* Booking list */
+.list { padding: 20rpx 24rpx; display: flex; flex-direction: column; gap: 20rpx; }
+
+.bk-card {
+  background: #FFFFFF; border-radius: 20rpx; overflow: hidden;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.06);
+}
+.bk-card--cancelled { opacity: 0.65; }
+
+.bk-top {
+  display: flex; align-items: center; gap: 10rpx;
+  padding: 16rpx 24rpx; background: #F8F7F5;
+  border-bottom: 1rpx solid #ECEAE8;
+}
+.bk-status { display: flex; align-items: center; gap: 10rpx; flex: 1; font-size: 24rpx; font-weight: 600; color: #4B5563; }
+.st-dot { width: 14rpx; height: 14rpx; border-radius: 50%; }
+.st-dot--confirmed { background: #22C55E; }
+.st-dot--cancelled { background: #94A3B8; }
+.bk-date { font-size: 22rpx; color: #9CA3AF; }
+
+.bk-body { padding: 22rpx 24rpx 18rpx; }
+.bk-badge {
+  display: inline-flex; padding: 7rpx 20rpx; border-radius: 100rpx;
+  font-size: 24rpx; font-weight: 700; margin-bottom: 14rpx;
+}
+.badge--band { background: rgba(232,69,69,0.1); color: #E84545; }
+.badge--drum { background: rgba(108,92,231,0.1); color: #6C5CE7; }
+.bk-time  { font-size: 44rpx; font-weight: 900; color: #1C1C28; letter-spacing: -1rpx; }
+.bk-phone { font-size: 26rpx; color: #6B7280; margin-top: 10rpx; }
+.bk-msg   { font-size: 26rpx; color: #9CA3AF; font-style: italic; margin-top: 10rpx; padding-left: 16rpx; border-left: 3rpx solid #E5E7EB; }
+
+.bk-cancel {
+  margin: 0 24rpx 24rpx; padding: 20rpx; text-align: center;
+  background: rgba(232,69,69,0.06); border: 1rpx solid rgba(232,69,69,0.2);
+  border-radius: 12rpx; color: #E84545; font-size: 26rpx; font-weight: 600;
+}
+.bk-cancelled-note { margin: 0 24rpx 24rpx; font-size: 22rpx; color: #9CA3AF; text-align: center; }

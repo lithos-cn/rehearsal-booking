@@ -1,0 +1,46 @@
+<!-- pages/admin/lock/index.wxml -->
+<view class="page">
+
+  <view class="hero">
+    <view class="hero-label">锁定不可预约时段</view>
+    <view class="hero-date">{{dateCN}}</view>
+  </view>
+
+  <view class="section">
+    <view class="s-label">时间范围</view>
+    <view class="time-row">
+      <view class="tc">
+        <view class="tc-label">开始</view>
+        <picker mode="selector" range="{{startTimeOptions}}" range-key="label" value="{{startIndex}}" bindchange="onStartChange">
+          <view class="tc-val">{{startTime}} <text class="chev">▾</text></view>
+        </picker>
+      </view>
+      <view class="sep">—</view>
+      <view class="tc">
+        <view class="tc-label">结束</view>
+        <picker mode="selector" range="{{endTimeOptions}}" range-key="label" value="{{endIndex}}" bindchange="onEndChange">
+          <view class="tc-val">{{endTime}} <text class="chev">▾</text></view>
+        </picker>
+      </view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="s-label">锁定原因 <text class="opt">（展示给预约者）</text></view>
+    <view class="inp-wrap">
+      <input class="inp" placeholder="如：吉他课、内部排练…" placeholder-class="ph" bindinput="onReasonInput" value="{{reason}}" />
+    </view>
+  </view>
+
+  <view class="tip-card">
+    <text>⚠️</text>
+    <text class="tip-txt"> 若所选时段内已有确认预约，系统将拒绝锁定。请先在后台撤销相关预约后再操作。</text>
+  </view>
+
+  <view class="submit-area">
+    <button class="sub-btn {{submitting?'loading':''}}" bindtap="onSubmit" disabled="{{submitting}}">
+      {{submitting ? '处理中...' : '确认锁定'}}
+    </button>
+  </view>
+
+</view>

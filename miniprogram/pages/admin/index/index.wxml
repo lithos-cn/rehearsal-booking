@@ -1,0 +1,88 @@
+<!-- pages/admin/index/index.wxml -->
+<view class="page">
+
+  <!-- Header -->
+  <view class="hd">
+    <view class="hd-left">
+      <view class="hd-title">后台管理</view>
+      <view class="role-badge role-badge--{{role}}">{{roleLabel}}</view>
+    </view>
+    <view class="hd-btns">
+      <view class="hbtn" bindtap="goToLock">🔒 锁时段</view>
+      <view wx:if="{{isAdmin}}" class="hbtn hbtn--ghost" bindtap="goToStaff">员工管理</view>
+    </view>
+  </view>
+
+  <!-- 日期选择 -->
+  <view class="date-bar">
+    <scroll-view scroll-x class="date-scroll" enhanced show-scrollbar="{{false}}">
+      <view class="date-list">
+        <view
+          wx:for="{{dates}}" wx:key="dateStr"
+          class="date-item {{item.dateStr === selectedDate ? 'date-item--active' : ''}}"
+          bindtap="onSelectDate" data-date="{{item.dateStr}}"
+        >
+          <view class="d-name">{{item.isToday ? '今' : item.dayName}}</view>
+          <view class="d-num">{{item.day}}</view>
+        </view>
+      </view>
+    </scroll-view>
+    <view class="date-summary">{{selectedDateCN}} · {{bookingsCount}} 条预约</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:else class="content">
+    <!-- 锁定时段速览 -->
+    <view wx:if="{{lockedSlots.length > 0}}" class="lock-panel">
+      <view class="lp-title">🔒 已锁定时段</view>
+      <view wx:for="{{lockedSlots}}" wx:key="id" class="lock-row">
+        <view class="lr-info">
+          <text class="lr-time">{{item.start_time}} — {{item.end_time}}</text>
+          <text wx:if="{{item.reason}}" class="lr-reason"> · {{item.reason}}</text>
+        </view>
+        <view class="lr-unlock" bindtap="onUnlockSlot" data-id="{{item.id}}">解锁</view>
+      </view>
+    </view>
+
+    <!-- 时间轴 -->
+    <view class="timeline">
+      <view
+        wx:for="{{timelineRows}}" wx:key="m"
+        class="tl-row tl-row--{{item.status}} {{item.roomType === 'drum' ? 'tl-row--drum' : ''}} {{item.isFirst ? 'tl-row--first' : 'tl-row--cont'}}"
+      >
+        <view class="tl-time">
+          <text wx:if="{{item.isHour || item.isFirst}}" class="tl-time-txt">{{item.startTime}}</text>
+        </view>
+        <view class="tl-body">
+          <!-- 空闲 -->
+          <view wx:if="{{item.status === 'available'}}" class="slot-free">
+            <view class="{{item.isHour ? 'free-hr' : 'free-half'}}"></view>
+          </view>
+          <!-- 已预约首行（管理员视图） -->
+          <view wx:elif="{{item.status === 'booked' && item.isFirst}}" class="slot-admin-hd">
+            <view class="sah-top">
+              <view class="sah-type">{{item.roomType === 'band' ? '🎸 乐队' : '🥁 鼓房'}}</view>
+              <view class="sah-range">{{item.booking.startTime}}–{{item.booking.endTime}}</view>
+            </view>
+            <view class="sah-user">
+              <text class="sah-name">{{item.booking.nick_name}}</text>
+              <text class="sah-phone">{{item.booking.phone}}</text>
+            </view>
+            <view wx:if="{{item.booking.message}}" class="sah-msg">"{{item.booking.message}}"</view>
+            <view class="sah-cancel" bindtap="onCancelBooking" data-id="{{item.bookingId}}">撤销预约</view>
+          </view>
+          <!-- 已预约续行 -->
+          <view wx:elif="{{item.status === 'booked' && !item.isFirst}}" class="slot-booked-ct"></view>
+          <!-- 锁定首行 -->
+          <view wx:elif="{{item.status === 'locked' && item.isFirst}}" class="slot-locked-hd">
+            <text>🔒</text>
+            <text class="sl-reason">{{item.lock.reason || '已锁定'}}</text>
+          </view>
+          <view wx:elif="{{item.status === 'locked' && !item.isFirst}}" class="slot-locked-ct"></view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+</view>

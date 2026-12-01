@@ -1,0 +1,61 @@
+<!-- pages/my-bookings/index.wxml -->
+<view class="page">
+
+  <view class="header">
+    <view>
+      <view class="hd-title">我的预约</view>
+      <view class="hd-sub">树音琴行</view>
+    </view>
+    <view wx:if="{{isStaff}}" class="staff-btn" bindtap="goToAdmin">进入后台</view>
+  </view>
+
+  <!-- 用户ID（供管理员添加为员工时使用） -->
+  <view class="id-card" bindtap="copyShortId">
+    <view class="id-label">我的用户ID</view>
+    <view class="id-row">
+      <view class="id-value">{{shortId}}</view>
+      <view class="id-copy">点击复制</view>
+    </view>
+    <view class="id-tip">如需成为运营者或管理员，将此ID发给管理员</view>
+  </view>
+
+  <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+  <view wx:elif="{{bookings.length === 0}}" class="empty-state">
+    <view class="icon">🎵</view>
+    <view class="text">暂无预约记录</view>
+  </view>
+
+  <view wx:else class="list">
+    <view wx:for="{{bookings}}" wx:key="id" class="bk-card bk-card--{{item.status}} bk-card--{{item.room_type}}">
+
+      <view class="bk-top">
+        <view class="bk-status">
+          <view class="st-dot st-dot--{{item.status}}"></view>
+          <text>{{item.status === 'confirmed' ? '已确认' : '已取消'}}</text>
+        </view>
+        <text class="bk-date">{{item.date}}</text>
+      </view>
+
+      <view class="bk-body">
+        <view class="bk-badge badge--{{item.room_type}}">
+          {{item.room_type === 'band' ? '🎸 乐队排练' : '🥁 鼓房'}}
+        </view>
+        <view class="bk-time">{{item.start_time}} — {{item.end_time}}</view>
+        <view class="bk-phone">📱 {{item.phone}}</view>
+        <view wx:if="{{item.message}}" class="bk-msg">"{{item.message}}"</view>
+      </view>
+
+      <view wx:if="{{item.status === 'confirmed' && item.canCancel}}"
+        class="bk-cancel" bindtap="onCancelBooking" data-id="{{item.id}}">
+        取消预约
+      </view>
+
+      <view wx:if="{{item.status === 'cancelled' && item.cancelled_by === 'staff'}}" class="bk-cancelled-note">
+        由琴行工作人员取消
+      </view>
+
+    </view>
+  </view>
+
+</view>

@@ -1,0 +1,102 @@
+<!-- pages/admin/staff/index.wxml -->
+<scroll-view scroll-y class="page">
+
+  <!-- Header -->
+  <view class="hero">
+    <view class="hero-title">员工管理</view>
+    <view class="hero-sub">管理员可添加/移除运营者和管理员</view>
+  </view>
+
+  <!-- 当前员工列表 -->
+  <view class="section">
+    <view class="s-label">当前员工</view>
+
+    <view wx:if="{{loading}}" class="loading">加载中...</view>
+
+    <view wx:elif="{{staffList.length === 0}}" class="empty-note">暂无其他员工</view>
+
+    <view wx:else class="staff-list">
+      <view wx:for="{{staffList}}" wx:key="openid" class="staff-item">
+        <view class="si-left">
+          <view class="si-name">{{item.nick_name || '用户'}}</view>
+          <view class="si-phone">{{item.phone || '未绑定手机'}}</view>
+        </view>
+        <view class="si-right">
+          <view class="role-tag role-tag--{{item.role}}">
+            {{item.role === 'admin' ? '管理员' : '运营者'}}
+          </view>
+          <view class="si-actions">
+            <view class="si-btn si-btn--change" bindtap="onChangeRole"
+              data-openid="{{item.openid}}" data-name="{{item.nick_name}}" data-currentrole="{{item.role}}">
+              {{item.role === 'admin' ? '降为运营者' : '升为管理员'}}
+            </view>
+            <view class="si-btn si-btn--remove" bindtap="onRemoveStaff"
+              data-openid="{{item.openid}}" data-name="{{item.nick_name}}">
+              移除
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 添加员工 -->
+  <view class="section">
+    <view class="s-label">添加员工</view>
+    <view class="tip-box">
+      <text>💡</text>
+      <text class="tip-txt"> 新员工需先打开过小程序，并在「我的预约」页面完成一次预约（绑定手机号），之后在此通过手机号查找添加。</text>
+    </view>
+
+    <!-- 手机号查询 -->
+    <view class="search-row">
+      <view class="inp-wrap">
+        <input class="inp" type="number" maxlength="11" placeholder="输入对方手机号" placeholder-class="ph"
+          bindinput="onPhoneInput" value="{{searchPhone}}" />
+      </view>
+      <view class="search-btn {{searching ? 'search-btn--loading' : ''}}" bindtap="onSearchUser">
+        {{searching ? '…' : '查询'}}
+      </view>
+    </view>
+
+    <!-- 查到的用户 -->
+    <view wx:if="{{foundUser}}" class="found-user">
+      <view class="fu-avatar">{{foundUser.nick_name ? foundUser.nick_name[0] : '用'}}</view>
+      <view class="fu-info">
+        <view class="fu-name">{{foundUser.nick_name || '用户'}}</view>
+        <view class="fu-phone">{{foundUser.phone}}</view>
+        <view wx:if="{{foundUser.role}}" class="fu-cur">
+          当前角色：{{foundUser.role === 'admin' ? '管理员' : '运营者'}}
+        </view>
+      </view>
+    </view>
+
+    <!-- 角色选择 -->
+    <view wx:if="{{foundUser}}" class="role-select">
+      <view class="rs-label">设定角色</view>
+      <view class="rs-row">
+        <view
+          class="rs-btn {{selectedRole === 'operator' ? 'rs-btn--oper' : ''}}"
+          bindtap="onRoleChange" data-role="operator"
+        >
+          <view class="rs-title">运营者</view>
+          <view class="rs-desc">可查看、撤销预约，锁定时段</view>
+        </view>
+        <view
+          class="rs-btn {{selectedRole === 'admin' ? 'rs-btn--admin' : ''}}"
+          bindtap="onRoleChange" data-role="admin"
+        >
+          <view class="rs-title">管理员</view>
+          <view class="rs-desc">同运营者 + 可管理员工账号</view>
+        </view>
+      </view>
+      <button
+        class="add-btn {{adding ? 'add-btn--loading' : ''}}"
+        bindtap="onAddStaff" disabled="{{adding}}"
+      >
+        {{adding ? '处理中...' : '确认添加'}}
+      </button>
+    </view>
+  </view>
+
+</scroll-view>

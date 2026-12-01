@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/booking/index",
+    "pages/my-bookings/index",
+    "pages/admin/index/index",
+    "pages/admin/staff/index",
+    "pages/admin/lock/index"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#12121A",
+    "navigationBarTitleText": "树音琴行",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#F2F1EE"
+  },
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

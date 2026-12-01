@@ -1,0 +1,17 @@
+{
+  "description": "树音琴行排练室预约小程序",
+  "projectname": "shuyin-booking",
+  "setting": {
+    "urlCheck": true,
+    "es6": true,
+    "enhance": true,
+    "postcss": true,
+    "minified": true,
+    "compileHotReLoad": true,
+    "useMultiFrameRuntime": true
+  },
+  "compileType": "miniprogram",
+  "libVersion": "2.25.0",
+  "appid": "REPLACE_WITH_YOUR_APPID",
+  "miniprogramRoot": "miniprogram/"
+}

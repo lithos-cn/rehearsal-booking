@@ -1,0 +1,18 @@
+# Wrangler local state and caches
+.wrangler/
+.dev.vars
+
+# Node
+node_modules/
+
+# WeChat DevTools local settings / generated npm build output
+project.private.config.json
+miniprogram_npm/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.log

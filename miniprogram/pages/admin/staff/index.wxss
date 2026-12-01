@@ -1,0 +1,94 @@
+/* pages/admin/staff/index.wxss */
+.page { min-height: 100vh; background: #F2F1EE; padding-bottom: 80rpx; }
+
+.hero { background: #12121A; padding: 36rpx 36rpx 44rpx; }
+.hero-title { font-size: 44rpx; font-weight: 900; color: #FFFFFF; }
+.hero-sub   { font-size: 24rpx; color: #6B7280; margin-top: 8rpx; }
+
+.section {
+  background: #FFFFFF; margin: 20rpx 24rpx 0;
+  border-radius: 20rpx; padding: 28rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0,0,0,0.04);
+}
+.s-label { font-size: 22rpx; font-weight: 700; color: #9CA3AF; letter-spacing: 2rpx; margin-bottom: 20rpx; }
+.empty-note { font-size: 26rpx; color: #C8CDD4; text-align: center; padding: 20rpx 0; }
+
+/* Staff list */
+.staff-list { display: flex; flex-direction: column; gap: 0; }
+.staff-item {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  padding: 20rpx 0; border-bottom: 1rpx solid #F3F2EF;
+}
+.staff-item:last-child { border-bottom: none; }
+.si-left { flex: 1; }
+.si-name  { font-size: 28rpx; font-weight: 600; color: #1C1C28; }
+.si-phone { font-size: 22rpx; color: #9CA3AF; margin-top: 4rpx; }
+.si-right { display: flex; flex-direction: column; align-items: flex-end; gap: 10rpx; }
+
+.role-tag { padding: 5rpx 16rpx; border-radius: 100rpx; font-size: 20rpx; font-weight: 700; }
+.role-tag--admin    { background: rgba(232,69,69,0.12);  color: #E84545; }
+.role-tag--operator { background: rgba(245,158,11,0.12); color: #D97706; }
+
+.si-actions { display: flex; gap: 10rpx; }
+.si-btn { padding: 7rpx 18rpx; border-radius: 100rpx; font-size: 20rpx; font-weight: 600; }
+.si-btn--change { background: #F3F4F6; color: #374151; }
+.si-btn--remove { background: rgba(232,69,69,0.08); color: #E84545; }
+
+/* Tip */
+.tip-box {
+  display: flex; gap: 10rpx; padding: 20rpx; margin-bottom: 20rpx;
+  background: rgba(245,158,11,0.08); border-radius: 14rpx;
+  border: 1rpx solid rgba(245,158,11,0.18);
+}
+.tip-txt { font-size: 24rpx; color: #92680A; line-height: 1.7; flex: 1; }
+
+/* Search */
+.search-row { display: flex; gap: 12rpx; margin-bottom: 16rpx; }
+.inp-wrap { flex: 1; background: #F8F7F5; border-radius: 14rpx; padding: 18rpx 22rpx; }
+.inp { width: 100%; font-size: 28rpx; color: #1C1C28; }
+.ph  { color: #C8CDD4; font-size: 26rpx; }
+.search-btn {
+  padding: 0 32rpx; background: #1C1C28; border-radius: 14rpx;
+  font-size: 28rpx; font-weight: 700; color: #FFFFFF;
+  display: flex; align-items: center;
+}
+.search-btn--loading { opacity: 0.6; }
+
+/* Found user */
+.found-user {
+  display: flex; gap: 20rpx; align-items: center;
+  padding: 20rpx; background: #F0FDF4; border-radius: 14rpx;
+  border: 1rpx solid #BBF7D0; margin-bottom: 20rpx;
+}
+.fu-avatar {
+  width: 72rpx; height: 72rpx; border-radius: 50%;
+  background: #22C55E; display: flex; align-items: center; justify-content: center;
+  font-size: 32rpx; font-weight: 700; color: #FFFFFF; flex-shrink: 0;
+}
+.fu-name  { font-size: 28rpx; font-weight: 600; color: #166534; }
+.fu-phone { font-size: 24rpx; color: #4ADE80; margin-top: 4rpx; }
+.fu-cur   { font-size: 22rpx; color: #6B7280; margin-top: 4rpx; }
+
+/* Role select */
+.role-select { }
+.rs-label { font-size: 22rpx; color: #9CA3AF; font-weight: 700; letter-spacing: 1rpx; margin-bottom: 14rpx; }
+.rs-row { display: flex; gap: 14rpx; margin-bottom: 20rpx; }
+.rs-btn {
+  flex: 1; padding: 20rpx 16rpx; border-radius: 14rpx;
+  background: #F8F7F5; border: 2rpx solid transparent;
+}
+.rs-btn--oper  { background: rgba(245,158,11,0.08); border-color: #F59E0B; }
+.rs-btn--admin { background: rgba(232,69,69,0.08);  border-color: #E84545; }
+.rs-title {
+  font-size: 26rpx; font-weight: 700; color: #374151; margin-bottom: 6rpx;
+}
+.rs-btn--oper  .rs-title { color: #D97706; }
+.rs-btn--admin .rs-title { color: #E84545; }
+.rs-desc { font-size: 20rpx; color: #9CA3AF; line-height: 1.5; }
+
+.add-btn {
+  width: 100%; height: 92rpx; background: #1C1C28; color: #FFFFFF;
+  font-size: 30rpx; font-weight: 800; border-radius: 16rpx; border: none; letter-spacing: 1rpx;
+}
+.add-btn::after { border: none; }
+.add-btn--loading { opacity: 0.6; }

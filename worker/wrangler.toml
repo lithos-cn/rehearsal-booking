@@ -1,0 +1,19 @@
+name            = "shuyin-booking"
+main            = "src/index.js"
+compatibility_date = "2024-09-01"
+
+# ⚠️ 执行 `wrangler d1 create rehearsal-db` 后，把返回的 database_id 填在下方
+[[d1_databases]]
+binding       = "DB"
+database_name = "rehearsal-db"
+database_id   = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+
+# 明文配置（非敏感）
+[vars]
+WX_APPID = "REPLACE_WITH_YOUR_APPID"
+
+# 敏感配置通过 `wrangler secret put <KEY>` 写入，不要写在这里：
+#   wrangler secret put WX_SECRET       # 微信小程序 AppSecret
+#   wrangler secret put JWT_SECRET      # 随机长字符串，用于签 JWT
+#   wrangler secret put TMPL_SUCCESS    # 订阅消息模板ID：预约成功
+#   wrangler secret put TMPL_CANCEL     # 订阅消息模板ID：预约取消
